@@ -1,0 +1,181 @@
+/* =========================================================
+   Sports Analytics Lab theme
+   ========================================================= */
+:root {
+  --bg: #070b16;
+  --panel: rgba(22, 32, 56, 0.62);
+  --panel-solid: #121a2e;
+  --border: rgba(130, 170, 255, 0.16);
+  --text: #e8eefc;
+  --muted: #8d9bbd;
+  --cyan: #00d4ff;
+  --green: #00ff88;
+  --yellow: #ffcc00;
+  --red: #ff3366;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(0, 212, 255, 0.14), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(0, 255, 136, 0.09), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main, .topbar, footer { width: min(1400px, 100% - 28px); margin-inline: auto; }
+main { display: grid; gap: 16px; }
+h2 { font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+
+/* ---------- Header ---------- */
+.topbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 18px 0; }
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand h1 { font-size: 1.2rem; line-height: 1.3; }
+.brand p, .hint, footer { color: var(--muted); font-size: 0.82rem; }
+.brand-mark {
+  flex: none; width: 38px; height: 38px; border-radius: 11px;
+  background: linear-gradient(135deg, var(--cyan), var(--green));
+  box-shadow: 0 0 22px rgba(0, 212, 255, 0.45);
+}
+
+.status {
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 14px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--panel); font-size: 0.85rem;
+}
+.status.ready { border-color: rgba(0, 255, 136, 0.5); color: var(--green); }
+.status.error { border-color: rgba(255, 51, 102, 0.6); color: #ff8aa5; }
+.spinner {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid rgba(0, 212, 255, 0.25); border-top-color: var(--cyan);
+  animation: spin 0.8s linear infinite;
+}
+.status:not(.loading) .spinner { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Cards ---------- */
+.card {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+}
+.card-head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
+.dot.cyan { color: var(--cyan); background: var(--cyan); }
+.dot.green { color: var(--green); background: var(--green); }
+
+/* ---------- Videos: side by side on desktop, stacked on mobile ---------- */
+.videos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.source-row { display: flex; gap: 8px; margin-bottom: 10px; }
+#camControls { display: flex; gap: 8px; flex-wrap: wrap; }
+/* keeps both stages level: the reference card has no source row */
+.videos > .card:first-child .stage { margin-top: 51px; }
+
+/*
+  Video and canvas occupy the same box and both use object-fit: contain.
+  The canvas bitmap has the video's own pixel size, so the skeleton stays
+  aligned for any aspect ratio (portrait, landscape, square).
+*/
+.stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 65vh;
+  background: #03060d; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+}
+.stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.stage canvas { pointer-events: none; }
+.stage.mirrored video, .stage.mirrored canvas { transform: scaleX(-1); }
+.placeholder { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--muted); }
+.badge {
+  position: absolute; left: 10px; top: 10px; z-index: 2;
+  padding: 4px 10px; border-radius: 99px; font-size: 0.78rem;
+  background: rgba(5, 10, 20, 0.82); border: 1px solid var(--yellow); color: var(--yellow);
+}
+
+.scrub { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.scrub input { flex: 1; min-width: 0; accent-color: var(--cyan); }
+.time { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Controls ---------- */
+.control-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.options { margin-top: 12px; gap: 16px; font-size: 0.86rem; }
+.options label { display: flex; align-items: center; gap: 6px; }
+.controls .hint { margin-top: 10px; }
+.message { margin-top: 10px; color: #ff8aa5; }
+.field { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.86rem; }
+select {
+  background: var(--panel-solid); color: var(--text);
+  border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px;
+}
+
+.btn {
+  display: inline-block; cursor: pointer;
+  background: rgba(255, 255, 255, 0.05); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 9px 15px; font: inherit; font-weight: 600; font-size: 0.88rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.btn:hover:not(:disabled) { border-color: var(--cyan); box-shadow: 0 0 14px rgba(0, 212, 255, 0.28); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.small { padding: 5px 11px; font-size: 0.8rem; }
+.btn.accent { background: linear-gradient(135deg, var(--cyan), var(--green)); color: #03101a; border-color: transparent; }
+.btn.danger { color: #ff8aa5; }
+.file-btn { position: relative; }
+.file-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-btn:focus-within, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.segmented { display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.segmented button { background: none; border: 0; color: var(--muted); padding: 5px 11px; cursor: pointer; font: inherit; font-size: 0.8rem; }
+.segmented button.active { background: rgba(0, 212, 255, 0.18); color: var(--cyan); }
+
+/* ---------- Analytics ---------- */
+.analytics { display: grid; grid-template-columns: 300px 1fr; gap: 16px; }
+.score-card { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.ring {
+  --p: 0; --c: var(--muted);
+  width: 160px; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(closest-side, var(--panel-solid) 79%, transparent 80%),
+    conic-gradient(var(--c) calc(var(--p) * 1%), rgba(255, 255, 255, 0.08) 0);
+}
+#scoreValue { font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.legend { list-style: none; font-size: 0.8rem; color: var(--muted); text-align: left; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+.legend .green { background: var(--green); }
+.legend .yellow { background: var(--yellow); }
+.legend .red { background: var(--red); }
+
+.table-wrap { overflow-x: auto; margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 0.74rem; font-weight: 600; }
+th:first-child, td:first-child { text-align: left; }
+td.good { color: var(--green); }
+td.warn { color: var(--yellow); }
+td.bad { color: var(--red); }
+
+/* ---------- Report ---------- */
+.report { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.report:not(:empty) { background: rgba(3, 8, 18, 0.65); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+
+footer { padding: 20px 0 30px; text-align: center; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .videos, .analytics { grid-template-columns: 1fr; }
+  .videos > .card:first-child .stage { margin-top: 0; }
+  th, td { padding: 7px 5px; font-size: 0.82rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2s; }
+}
